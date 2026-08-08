@@ -1,0 +1,18 @@
+CREATE DATABASE IF NOT EXISTS sunday
+  CHARACTER SET utf8mb4
+  COLLATE utf8mb4_unicode_ci;
+
+USE sunday;
+
+CREATE TABLE IF NOT EXISTS memories (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  memory_key VARCHAR(191) NOT NULL,
+  content TEXT NOT NULL,
+  importance TINYINT UNSIGNED NOT NULL DEFAULT 5,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  UNIQUE KEY uq_memories_key (memory_key),
+  KEY idx_memories_importance (importance DESC),
+  FULLTEXT KEY ft_memories_content (memory_key, content)
+) ENGINE=InnoDB;
+

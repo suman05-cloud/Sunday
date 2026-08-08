@@ -1,0 +1,9 @@
+{
+  "policy": {
+    "workspace_only": true,
+    "confirm_mutations": true,
+    "confirm_deletions": true
+  },
+  "memory": {"minimum_importance": 1, "maximum_importance": 10}
+}
+
